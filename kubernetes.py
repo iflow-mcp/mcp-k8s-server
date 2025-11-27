@@ -8,7 +8,6 @@ from mcp.server.fastmcp import FastMCP
 
 
 env = os.environ.copy()
-env["KUBECONFIG"] = "/Users/akamble/.kube/eks-devops"
 
 mcp = FastMCP("kubernetes")
 
@@ -368,7 +367,7 @@ async def delete_resource(resource_type: str, resource_name: str, namespace: str
         return {"error": f"Failed to delete resource: {str(e)}"}
 
 
-if __name__ == "__main__":
+def main():
     try:
         import logging
         logging.basicConfig(level=logging.INFO)
@@ -377,3 +376,6 @@ if __name__ == "__main__":
     except Exception as e:
         logging.error(f"Failed to start server: {str(e)}")
         raise
+
+if __name__ == "__main__":
+    main()

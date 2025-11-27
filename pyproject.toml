@@ -1,7 +1,7 @@
 [project]
-name = "mcp-k8s-client"
+name = "iflow-mcp_mcp-k8s-server"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP Kubernetes Server for managing Kubernetes clusters through MCP protocol"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -11,3 +11,6 @@ dependencies = [
     "python-dotenv>=1.0.1",
     "typer>=0.11.0",
 ]
+
+[project.scripts]
+kubernetes = "kubernetes:main"
